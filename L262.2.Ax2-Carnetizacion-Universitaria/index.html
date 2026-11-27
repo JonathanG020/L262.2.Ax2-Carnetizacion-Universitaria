@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carnetización Universitaria - MVC</title>
+</head>
+<body>
+  <section id="body">
+    <h2>Carnetización Universitaria</h2>
+    <button id="body_btNuevaSolicitud">Nueva Solicitud</button>
+
+    <h3>Solicitudes procesadas</h3>
+    <div id="body_salidaSolicitud"></div>
+
+    <hr />
+    <div><strong>Monto total recaudado:</strong> <span id="body_lblTotalRecaudado">$0</span></div>
+    <div>
+      <strong>Cantidad de carnets por reposición:</strong>
+      <span id="body_lblCantidadReposiciones">0</span>
+    </div>
+    <div>
+      <strong>Tiempo total de emisión:</strong>
+      <span id="body_lblTotalTiempoEmision">0 min</span>
+    </div>
+    <div>
+      <strong>Promedio de emisión por trámite:</strong>
+      <span id="body_lblPromedioTiempoEmision">0 min</span>
+    </div>
+  </section>
+
+  <section
+    id="solicitud"
+    hidden
+    style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 340px;"
+  >
+    <h3>Registrar Solicitud</h3>
+
+    <div>
+      <label>
+        Cédula:
+        <input type="text" id="solicitud_inCedula" placeholder="Ej: 28111222" />
+      </label>
+    </div>
+    <br />
+
+    <div>
+      <label>
+        Nombre:
+        <input type="text" id="solicitud_inNombre" placeholder="Ej: Ana" />
+      </label>
+    </div>
+    <br />
+
+    <div>
+      <label>
+        Tipo de trámite:
+        <select id="solicitud_selTipo">
+          <option value="nuevo">Nuevo ($5)</option>
+          <option value="reposicion">Reposición ($5 + $2 por extravío previo)</option>
+        </select>
+      </label>
+    </div>
+    <br />
+
+    <div id="solicitud_divExtravios" hidden>
+      <label>
+        Extravíos previos:
+        <input type="number" id="solicitud_inExtravios" min="0" value="0" />
+      </label>
+      <br /><br />
+    </div>
+
+    <button id="solicitud_btCancelar">Cancelar</button>
+    <button id="solicitud_btAceptar">Aceptar</button>
+  </section>
+
+  <script type="module">
+    import cCarnetizacion from "./dist/controllers/cCarnetizacion.js";
+    import cSolicitud from "./dist/controllers/cSolicitud.js";
+    import vCarnetizacionPlain from "./dist/views/vCarnetizacionPlain.js";
+    import vSolicitudPlain from "./dist/views/vSolicitudPlain.js";
+
+    const vistaCarnetizacion = new vCarnetizacionPlain();
+    const vistaSolicitud = new vSolicitudPlain();
+
+    const controladorSolicitud = new cSolicitud(vistaSolicitud);
+    new cCarnetizacion(vistaCarnetizacion, controladorSolicitud);
+  </script>
+</body>
+</html>
